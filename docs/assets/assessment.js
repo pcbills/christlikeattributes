@@ -60,7 +60,7 @@
       <h3>${same ? 'You’re at a “big leap”' : `Why ${x.name.toLowerCase()} comes first`}</h3><p>${same ? 'People stay stuck here longer than in the other positions, because it requires a more significant change of heart and mind to cross from doing to becoming, or back again.' : 'You don’t always head immediately toward your goal. The next step is the attribute that will be easiest to develop next, because it’s next in the natural pattern. It leads through the others until you land at your goal.'}</p>
       <p class="go"><a class="btn" href="attributes/${x.id}.html#steps">Steps and tips for ${x.name.toLowerCase()}</a></p></div><div id="rmap"></div></div>
       <h3>How your answers fell</h3><ul class="bars">${bar('C', 'D')}${bar('H', 'V')}${bar('P', 'O')}${bar('U', 'F')}</ul>
-      <p class="go"><button class="btn line" type="button" id="again">Take it again</button> <a class="btn line" href="excuses.html">Check it against your excuses</a></p><p class="small">Your result is kept only in this browser. Nothing is sent anywhere.</p>`);
+      <p class="go"><button class="btn line" type="button" id="again">Take it again</button> <a class="btn line" href="excuses.html#build">Check it against your excuses</a></p><p class="small">Your result is kept only in this browser. Nothing is sent anywhere.</p>`);
     $('rmap').innerHTML = CC.mapSVG(f.id, 'attributes/'); $('again').onclick = start;
   }
   const start = () => { ans = []; ask(0); };
