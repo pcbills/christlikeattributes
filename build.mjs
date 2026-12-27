@@ -107,7 +107,7 @@ page('index.html', {
 // ---- Theory explorer ----
 page('explore.html', {
   title: 'How it fits together – Colors of Christ', scripts: ['content', 'explorer'], cls: 'explore',
-  desc: 'Click through Paul Bills’s theory of the Christlike attributes, from white light to color wheel to map.',
+  desc: 'Click through my theory of the Christlike attributes, from white light to color wheel to map.',
   body: `<h1 class="vh">How the Christlike attributes fit together</h1><div class="explorer"><div class="stage"><svg id="stage" viewBox="0 0 640 600" role="group" aria-label="Diagram for this step"></svg></div>
 <div class="side"><div id="dots" role="group" aria-label="Steps"></div><div id="step"></div><p class="go ctl"><button class="btn line" type="button" id="back">Back</button><button class="btn" type="button" id="next">Next</button></p></div></div>
 <noscript><p class="band">This walk-through needs JavaScript. The <a href="attributes.html">attribute pages</a> work without it.</p></noscript>`,
@@ -131,7 +131,7 @@ ${k ? '' : `<ol class="flow"><li><span>${x.short} brings</span><b>${x.blessing}<
 ${k ? '' : `<section id="savior"><h2>Examples from the Savior</h2>${blocks(s['Examples from the Savior'])}</section>
 <section id="steps"><h2>Steps and tips</h2>${steps(s['Steps and tips'])}</section>
 <section id="focus"><h2>When ${nm} is your focus</h2>${blocks(s['The temptation that follows'])}${x.tquote ? `<blockquote><p>${x.tquote}</p></blockquote>` : ''}<div class="mapbox">${CC.mapSVG(x.id, '')}</div></section>
-<section id="excuses"><h2>Excuses ${nm} hides in</h2>${ex.filter(e => e.say).map(e => `<div class="ex"><p class="quote">${esc(e.quote)}</p>${e.say}<details><summary>Paul’s thoughts on this one</summary>${e.why}</details></div>`).join('')}<p class="go"><a class="btn line" href="../excuses.html">Practice spotting these</a></p></section>`}
+<section id="excuses"><h2>Excuses ${nm} hides in</h2>${ex.filter(e => e.say).map(e => `<div class="ex"><p class="quote">${esc(e.quote)}</p>${e.say}<details><summary>My thoughts on this one</summary>${e.why}</details></div>`).join('')}<p class="go"><a class="btn line" href="../excuses.html">Practice spotting these</a></p></section>`}
 <section id="neighbors"><h2>Its neighbors on the color wheel</h2>${rel.map(r => { const o = by[r.pair.find(p => p !== x.id)]; return `<details><summary><i class="dot" style="background:${o.color}"></i>${x.name} and ${o.name.toLowerCase()}</summary><blockquote><p>${esc(r.quote)}</p><footer>${r.refHTML}</footer></blockquote>${r.html}<p><a href="${o.id}.html">Go to ${o.name.toLowerCase()}</a></p></details>`; }).join('')}</section>
 ${k ? '' : `<section id="study"><h2>Additional study</h2>${blocks(s['Additional study'])}</section>`}
 </article></div>
@@ -182,10 +182,10 @@ const after = json('story').after;
 page('about.html', {
   title: 'About – Colors of Christ', desc: 'Where Colors of Christ came from, what it is and isn’t, and its references.',
   body: `<div class="band read"><nav class="toc" aria-label="On this page"><a href="#what">What this is</a><a href="#origin">Where it began</a><a href="#refs">References</a></nav><article><h1>About this study</h1>
-<section id="what"><p class="lead">Colors of Christ is a primer on the Christlike attributes by Paul Bills, based on chapter 6 of Preach My Gospel and developed over several years.</p><p>It represents Paul’s own understanding. It is not an official publication of The Church of Jesus Christ of Latter-day Saints.</p>${after.slice(1).map(p => `<p>${text(p)}</p>`).join('')}</section>
-<section id="origin"><h2>Where it began</h2><p>“This very study all began with a very specific, targeted question,” Paul writes. “On my mission, I asked sincerely: ‘Why don’t people listen to us?’ An obvious question that every missionary asks, but I really wrestled for an answer.”</p>
+<section id="what"><p class="lead">I’m Paul Bills, and Colors of Christ is my primer on the Christlike attributes. It’s based on chapter 6 of Preach My Gospel, and I’ve developed it over several years.</p><p>It represents my own understanding. It is not an official publication of The Church of Jesus Christ of Latter-day Saints.</p>${after.slice(1).map(p => `<p>${text(p)}</p>`).join('')}</section>
+<section id="origin"><h2>Where it began</h2><p>This very study all began with a very specific, targeted question. On my mission, I asked sincerely: “Why don’t people listen to us?” An obvious question that every missionary asks, but I really wrestled for an answer.</p>
 <div class="chips">${[['hope', '“I don’t have time”', 'A better future where they were free to make their own choices'], ['faith', '“I already have a religion”', 'Miracles in their own time'], ['charity', '“I’m not that kind of person”', 'The true love of Christ, which can change hearts']].map(([i, q, w]) => `<a class="chip" href="attributes/${i}.html" style="--c:${by[i].color};--on:${by[i].on}"><span>${q}</span><b>${by[i].name}</b><em>${w}</em></a>`).join('')}</div>
-<p>Those answers led to a closer look at the Christlike attributes, and the color wheel and map followed over the course of the whole second year of his mission.</p></section>
+<p>Those answers led to a closer look at the Christlike attributes, and the color wheel and map followed over the course of the whole second year of my mission.</p></section>
 <section id="refs"><h2>References</h2><ul class="refs">${read('content/references.txt', 'utf8').trim().split('\n').map(r => `<li>${talk(r) ?? esc(r)}</li>`).join('')}</ul></section></article></div>`,
 });
 console.log('Built', 9 + list.length - 1, 'pages into docs/');
