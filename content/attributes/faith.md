@@ -64,6 +64,8 @@ These answers have been miracles in my life. I believe the promises in the scrip
 
 The interplay of faith, miracles, pride, and humility is one of the best understood and most well-documented of all the complementary pairs. This set together is often called “the pride cycle,” and there are several examples throughout scripture, especially the Book of Mormon. Simply put, when you exhibit faith, miracles happen. Many are small, but often, these miracles are significant and powerful, even if just to ourselves. However, quickly—perhaps immediately—upon witnessing those miracles, the adversary would have you believe that you caused that miracle and you are powerful. With this, he hopes that you will forget the Lord and live and act for yourself. This is pride, and it is one of Satan’s most effective and frequently used tools.
 
+Perhaps the most famous instance of the pride cycle is that of the Nephites in the Book of Helaman. Before Samuel the Lamanite called for repentance from the wall, Nephi tried to help his people remember the miracles of the Lord and break their pride with humility. “O,” he said, “how could you have forgotten your God in the very day that he has delivered you?” (Helaman 7:20).
+
 ## Additional study
 
 - Matthew 14-15
