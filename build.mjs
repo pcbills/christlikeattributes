@@ -22,7 +22,16 @@ const chapters = new RegExp(`^(${names}) ([\\d, -]+)$`);
 const link = html => html.replace(verse, (m, b, c, v, w, more) => a(b, c, v, w, `${b} ${c}:${v}${w ? '-' + w : ''}`) + more.replace(/(\d+):(\d+)/g, (t, c2, v2) => a(b, c2, v2, '', t)))
   .replace(new RegExp(`\\(see (${names}) (\\d+)\\)`, 'g'), (m, b, c) => `(see ${a(b, c, '', '', `${b} ${c}`)})`);
 const text = s => link(esc(s));
-const study = s => { const m = esc(s).match(chapters); return m ? `${m[1]} ` + m[2].replace(/\d+/g, c => a(m[1], c, '', '', c)) : text(s); };
+// ---- Talk and article links: content/talks.json gives the speaker's last name, the title and the address ----
+const talks = json('talks').sort((x, y) => y.title.length - x.title.length);
+const talk = s => {
+  const flat = s.replace(/--/g, '—').toLowerCase();
+  const t = talks.find(t => new RegExp(`\\b${t.by}\\b`).test(s) && flat.includes(t.title.toLowerCase()));
+  if (!t) return null;
+  const line = s.replace(/--/g, '—'), i = flat.indexOf(t.title.toLowerCase()), j = i + t.title.length;
+  return `${esc(line.slice(0, i))}<a href="${esc(t.url)}">${esc(line.slice(i, j))}</a>${esc(line.slice(j))}`;
+};
+const study = s => { const m = esc(s).match(chapters); return m ? `${m[1]} ` + m[2].replace(/\d+/g, c => a(m[1], c, '', '', c)) : talk(s) ?? text(s); };
 
 // ---- A small Markdown reader: ## sections, ### steps, paragraphs, > quotes, - lists ----
 const blocks = md => md.split(/\n{2,}/).map(b => b.trim()).filter(b => b && !b.startsWith('<!--')).map(b =>
@@ -177,6 +186,6 @@ page('about.html', {
 <section id="origin"><h2>Where it began</h2><p>“This very study all began with a very specific, targeted question,” Paul writes. “On my mission, I asked sincerely: ‘Why don’t people listen to us?’ An obvious question that every missionary asks, but I really wrestled for an answer.”</p>
 <div class="chips">${[['hope', '“I don’t have time”', 'A better future where they were free to make their own choices'], ['faith', '“I already have a religion”', 'Miracles in their own time'], ['charity', '“I’m not that kind of person”', 'The true love of Christ, which can change hearts']].map(([i, q, w]) => `<a class="chip" href="attributes/${i}.html" style="--c:${by[i].color};--on:${by[i].on}"><span>${q}</span><b>${by[i].name}</b><em>${w}</em></a>`).join('')}</div>
 <p>Those answers led to a closer look at the Christlike attributes, and the color wheel and map followed over the course of the whole second year of his mission.</p></section>
-<section id="refs"><h2>References</h2><ul class="refs">${read('content/references.txt', 'utf8').trim().split('\n').map(r => `<li>${esc(r)}</li>`).join('')}</ul></section></article></div>`,
+<section id="refs"><h2>References</h2><ul class="refs">${read('content/references.txt', 'utf8').trim().split('\n').map(r => `<li>${talk(r) ?? esc(r)}</li>`).join('')}</ul></section></article></div>`,
 });
 console.log('Built', 9 + list.length - 1, 'pages into docs/');

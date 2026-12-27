@@ -4,7 +4,7 @@ An interactive website for Paul Bills's study of the Christlike attributes. It i
 
 ## Where things are
 
-- `content/` holds the words. Each attribute has its own file in `content/attributes/`. Excuses, the scriptures that join two attributes, the missionary story and the references are beside it.
+- `content/` holds the words. Each attribute has its own file in `content/attributes/`. Excuses, the scriptures that join two attributes, the missionary story and the references are beside it. `content/talks.json` holds the web address of each talk and article; add a line there and its title becomes a link wherever it is listed.
 - `docs/` is the finished website. Its pages are made from `content/`, so don't edit the `.html` files by hand.
 - `docs/assets/data.js` holds the colors, short definitions, blessings, temptations, goals and next steps.
 - `docs/assets/explorer.js` is the "How it fits together" walk-through, and `docs/assets/assessment.js` has the 20 questions.
