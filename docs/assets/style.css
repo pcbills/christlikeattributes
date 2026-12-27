@@ -11,6 +11,7 @@ body{margin:0;background:#fff;color:var(--ink);font:400 19px/1.55 var(--serif);o
 h1,h2,h3,h4{line-height:1.1;font-weight:800;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.01em}h2{font-size:clamp(28px,3.2vw,40px)}h3{font-size:25px}h4{font-size:20px}
 h1:focus,h2:focus{outline:none}
+[hidden]{display:none!important}
 p{margin:0 0 1em;text-wrap:pretty}a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1.5px}
 :focus-visible{outline:3px solid #1467c4;outline-offset:3px;border-radius:4px}
 .lead{font-size:clamp(21px,2vw,26px);line-height:1.4}.small{font-size:16px;color:var(--soft)}
