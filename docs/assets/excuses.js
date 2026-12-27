@@ -15,24 +15,37 @@
   $('mine').innerHTML = tiles('What you were holding up');
   $('mine').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; mine = b.dataset.id; const a = by[mine], g = by[a.goal], n = by[a.next]; $('mine').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('mineout').innerHTML = `<div class="split"><div><h3>That points to ${a.name.toLowerCase()}</h3><p>So: ${turn(mine)}. Try answering yourself the way I answer others:</p><ol><li><b>Acknowledge</b> the effort and the ${a.name.toLowerCase()} you’re already showing.</li><li><b>Introduce ${g.name.toLowerCase()}</b> and how it completes ${a.name.toLowerCase()} here. ${g.def}</li><li><b>Encourage the next step</b>${a.goal === a.next ? `, which is also ${g.name.toLowerCase()}.` : `: ${n.name.toLowerCase()}. ${n.def}`}</li></ol><p class="go"><a class="btn" href="attributes/${n.id}.html#steps">Steps and tips for ${n.name.toLowerCase()}</a></p></div><div>${mapSVG(mine, 'attributes/')}</div></div>`; };
 
-  // Practice: excuses Paul has already worked through
-  const deck = X.excuses.map((_, i) => i); for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-  let at = 0, right = 0, seen = 0;
+  // Practice: one pass through every excuse in a random order, then a finish card
+  const deck = X.excuses.map((_, i) => i), total = deck.length;
+  let at, marks; // marks[n]: whether answer n matched
+  function shuffle() { for (let i = total - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; } at = 0; marks = []; }
+  function progress() {
+    const done = marks.length, hit = marks.filter(Boolean).length;
+    $('score').innerHTML = `<span>${done} of ${total} done${done ? `, ${hit} matched` : ''}</span><span class="bar" aria-hidden="true"><i style="width:${done / total * 100}%"></i></span>`;
+  }
   function deal() {
     const e = X.excuses[deck[at]];
     $('card').innerHTML = `<p class="quote">${esc(e.quote)}</p><p>What good attribute is this person holding up?</p>${tiles('Your answer')}<div id="ans" aria-live="polite"></div>`;
-    $('score').textContent = seen ? `${right} of ${seen} matched so far` : `${deck.length} excuses to practice on`;
+    progress();
+  }
+  function finish() {
+    const hit = marks.filter(Boolean).length;
+    $('card').innerHTML = `<h3 tabindex="-1">You’ve done all ${total}</h3><p>You matched ${hit === total ? 'every one' : `${hit} of ${total}`}. Now try some without an answer key, or go through these again in a new order.</p><p class="go"><button class="btn" type="button" id="again">Practice again</button><a class="btn line" href="#unkeyed">Try it without an answer key</a></p>`;
+    $('card').querySelector('h3').focus({ preventScroll: true });
   }
   $('card').onclick = ev => {
     const b = ev.target.closest('.pickers [data-id]'), e = X.excuses[deck[at]];
     if (b && !$('ans').innerHTML) {
-      const ok = b.dataset.id === e.a; seen++; right += ok; $('card').querySelectorAll('.pickers button').forEach(x => { x.disabled = true; x.classList.toggle('right', x.dataset.id === e.a); x.classList.toggle('wrong', x === b && !ok); });
-      $('ans').innerHTML = `<h3>${ok ? 'Yes' : 'I hear'} ${by[e.a].name.toLowerCase()}</h3><div class="split"><div><p>So: ${turn(e.a)}.</p>${e.say ? `<h4>What I might say</h4>${e.say}<details><summary>My thoughts on this one</summary>${e.why}</details>` : ''}</div><div>${mapSVG(e.a, 'attributes/')}</div></div><p class="go"><button class="btn" type="button" id="deal">Next excuse</button></p>`;
-      $('score').textContent = `${right} of ${seen} matched so far`;
+      const ok = b.dataset.id === e.a; marks.push(ok); $('card').querySelectorAll('.pickers button').forEach(x => { x.disabled = true; x.classList.toggle('right', x.dataset.id === e.a); x.classList.toggle('wrong', x === b && !ok); });
+      $('ans').innerHTML = `<h3>${ok ? 'Yes' : 'I hear'} ${by[e.a].name.toLowerCase()}</h3><div class="split"><div><p>So: ${turn(e.a)}.</p>${e.say ? `<h4>What I might say</h4>${e.say}<details><summary>My thoughts on this one</summary>${e.why}</details>` : ''}</div><div>${mapSVG(e.a, 'attributes/')}</div></div><p class="go"><button class="btn" type="button" id="deal">${at < total - 1 ? 'Next excuse' : 'See how you did'}</button></p>`;
+      progress();
     }
-    if (ev.target.id === 'deal') { at = (at + 1) % deck.length; deal(); $('practice').scrollIntoView({ block: 'start' }); }
+    const go = ev.target.id;
+    if (go === 'deal') { at++; at < total ? deal() : finish(); }
+    if (go === 'again') { shuffle(); deal(); }
+    if (go === 'deal' || go === 'again') $('practice').scrollIntoView({ block: 'start' });
   };
-  deal();
+  shuffle(); deal();
 
   // Open-ended: no answer key
   const notes = store.get('notes') || {}; let q = 0;
