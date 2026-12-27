@@ -72,6 +72,6 @@ If we let this perspective run away with us, cynicism settles in and we can forg
 - Moroni 8
 - Doctrine and Covenants 45, 87, 101
 - Elaine S. Dalton, “A Return to Virtue,” October 2008 General Conference
-- Elaine S. Dalton, “Cherish Virtue,” April 2009 Ensign and Liahona
+- Elaine S. Dalton, “Cherish Virtue,” March 2009 New Era
 - Thomas S. Monson, “Examples of Righteousness,” April 2008 General Conference
 - Preach My Gospel, chapter 6, “Virtue”
